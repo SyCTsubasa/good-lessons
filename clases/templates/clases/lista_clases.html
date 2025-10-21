@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Lessons - Clases Particulares</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .clases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .clase-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .clase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .materia {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .profesor {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .descripcion {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .detalles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .precio {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        .modalidad {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        
+        .nivel {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .no-clases {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Good Lessons</h1>
+            <p class="subtitle">Plataforma de clases particulares entre estudiantes</p>
+        </header>
+
+        {% if clases %}
+            <div class="clases-grid">
+                {% for clase in clases %}
+                <div class="clase-card">
+                    <div class="materia">{{ clase.materia }}</div>
+                    <div class="profesor">
+    {% if clase.profesor.perfil.foto %}
+        <img src="{{ clase.profesor.perfil.foto.url }}" alt="{{ clase.profesor.get_full_name }}" 
+             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px;">
+    {% else %}
+        👤
+    {% endif %}
+    Profesor: {{ clase.profesor.get_full_name|default:clase.profesor.username }}
+</div>
+                    <div class="descripcion">{{ clase.descripcion|truncatewords:20 }}</div>
+                    <div class="nivel">📚 Nivel: {{ clase.nivel }}</div>
+                    <div class="detalles">
+                        <span class="precio">${{ clase.precio_hora }}/hora</span>
+                        <span class="modalidad">{{ clase.get_modalidad_display }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-clases">
+                <p>😔 Aún no hay clases disponibles</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Ve al <a href="/admin" style="color: #667eea;">admin</a> para agregar algunas clases</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
